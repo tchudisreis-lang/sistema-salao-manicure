@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Salão para Manicure</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f5f7;
+    color:#24252a;
+}
+
+/* ================= LOGIN ================= */
+
+#login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#f1c5d7,#ffffff);
+    padding:20px;
+}
+
+.login-container{
+    width:900px;
+    max-width:100%;
+    min-height:520px;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:45% 55%;
+    box-shadow:0 15px 50px rgba(0,0,0,.15);
+}
+
+.login-brand{
+    background:#e4a9c2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.unha{
+    font-size:80px;
+    margin-bottom:20px;
+}
+
+.login-brand h1{
+    margin:0;
+    color:#702746;
+    font-size:30px;
+}
+
+.login-brand p{
+    color:#5f394a;
+    margin-top:12px;
+}
+
+.login-form{
+    padding:55px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.login-form h2{
+    margin:0;
+    font-size:28px;
+}
+
+.login-form p{
+    color:#777;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+.campo{
+    margin-bottom:18px;
+}
+
+.campo label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.campo input,
+.campo select,
+.campo textarea{
+    width:100%;
+    border:1px solid #d5d7da;
+    border-radius:7px;
+    padding:12px;
+    font-size:14px;
+    outline:none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+    border-color:#a93669;
+}
+
+.botao-login{
+    width:100%;
+    border:0;
+    background:#a93669;
+    color:#fff;
+    padding:14px;
+    border-radius:7px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.botao-login:hover{
+    background:#892953;
+}
+
+.erro-login{
+    display:none;
+    background:#ffe4e8;
+    color:#a52036;
+    padding:10px;
+    border-radius:6px;
+    font-size:13px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* ================= SISTEMA ================= */
+
+#sistema{
+    display:none;
+}
+
+.menu{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:240px;
+    background:#292c31;
+    color:white;
+    padding:18px 12px;
+    overflow-y:auto;
+}
+
+.logo{
+    padding:12px;
+    border-bottom:1px solid #44474c;
+    margin-bottom:15px;
+}
+
+.logo h2{
+    margin:0;
+    font-size:19px;
+}
+
+.logo span{
+    display:block;
+    color:#bbb;
+    font-size:11px;
+    margin-top:6px;
+}
+
+.menu button{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#eee;
+    padding:11px;
+    text-align:left;
+    border-radius:7px;
+    margin-bottom:4px;
+    cursor:pointer;
+}
+
+.menu button:hover{
+    background:#3a3d42;
+}
+
+.menu button.ativo{
+    background:#a93669;
+}
+
+.area{
+    margin-left:240px;
+    padding:18px;
+    padding-bottom:60px;
+}
+
+.topo{
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.topo h2{
+    margin:0;
+    font-size:19px;
+}
+
+.relogio{
+    font-size:12px;
+    font-weight:bold;
+    color:#17181a;
+}
+
+/* ================= PAGINAS ================= */
+
+.pagina{
+    display:none;
+}
+
+.pagina.ativa{
+    display:block;
+}
+
+.titulo{
+    font-size:24px;
+    margin:0 0 18px;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.card{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:9px;
+    padding:18px;
+}
+
+.card small{
+    color:#777;
+}
+
+.card strong{
+    display:block;
+    color:#a93669;
+    font-size:22px;
+    margin-top:8px;
+}
+
+/* ================= BOX ================= */
+
+.box{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:9px;
+    padding:18px;
+    margin-bottom:18px;
+}
+
+.box h3{
+    margin-top:0;
+}
+
+/* ================= FORMULARIO ================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.botao{
+    border:0;
+    border-radius:7px;
+    padding:10px 15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.principal{
+    background:#a93669;
+    color:white;
+}
+
+.perigo{
+    background:#d84d5d;
+    color:white;
+}
+
+.escuro{
+    background:#292c31;
+    color:white;
+}
+
+/* ================= TABELA ================= */
+
+.tabela{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f5f5f6;
+    color:#666;
+    font-size:11px;
+    padding:11px;
+    text-align:left;
+}
+
+td{
+    padding:11px;
+    border-bottom:1px solid #eee;
+    font-size:12px;
+}
+
+/* ================= MESES ================= */
+
+.meses{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.mes{
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+}
+
+.mes strong{
+    display:block;
+    color:#a93669;
+    font-size:18px;
+    margin-top:7px;
+}
+
+/* ================= RODAPE ================= */
+
+.rodape{
+    position:fixed;
+    bottom:0;
+    left:240px;
+    right:0;
+    height:38px;
+    background:#111315;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 18px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* ================= CELULAR ================= */
+
+@media(max-width:800px){
+
+    .login-container{
+        grid-template-columns:1fr;
+    }
+
+    .login-brand{
+        min-height:210px;
+    }
+
+    .login-form{
+        padding:30px;
+    }
+
+    .menu{
+        width:65px;
+    }
+
+    .logo h2,
+    .logo span{
+        display:none;
+    }
+
+    .menu button{
+        text-align:center;
+        font-size:0;
+    }
+
+    .area{
+        margin-left:65px;
+        padding:10px;
+    }
+
+    .rodape{
+        left:65px;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .meses{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+}
+
+@media(max-width:500px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .meses{
+        grid-template-columns:1fr;
+    }
+
+    .topo{
+        align-items:flex-start;
+        gap:10px;
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="login">
+
+    <div class="login-container">
+
+        <div class="login-brand">
+
+            <div>
+                <div class="unha">💅</div>
+
+                <h1>
+                    Sistema de Salão<br>
+                    para Manicure
+                </h1>
+
+                <p>
+                    Gestão completa para seu salão
+                </p>
+            </div>
+
+        </div>
+
+        <div class="login-form">
+
+            <h2>Acesso ao sistema</h2>
+
+            <p>
+                Entre com seus dados para continuar.
+            </p>
+
+            <div id="erroLogin" class="erro-login">
+                Usuário ou senha incorretos.
+            </div>
+
+            <div class="campo">
+
+                <label>USUÁRIO</label>
+
+                <input
+                    id="usuario"
+                    type="text"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label>SENHA</label>
+
+                <input
+                    id="senha"
+                    type="password"
+                    autocomplete="new-password"
+                >
+
+            </div>
+
+            <button
+                type="button"
+                class="botao-login"
+                onclick="entrar()"
+            >
+                ENTRAR
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SISTEMA ================= -->
+
+<div id="sistema">
+
+    <aside class="menu">
+
+        <div class="logo">
+
+            <h2>💅 Salão</h2>
+
+            <span>
+                Sistema de Gestão
+            </span>
+
+        </div>
+
+        <button class="ativo" onclick="abrirPagina('dashboard',this)">
+            📊 Dashboard
+        </button>
+
+        <button onclick="abrirPagina('clientes',this)">
+            👩 Clientes
+        </button>
+
+        <button onclick="abrirPagina('funcionarios',this)">
+            👥 Funcionários
+        </button>
+
+        <button onclick="abrirPagina('servicos',this)">
+            💅 Serviços
+        </button>
+
+        <button onclick="abrirPagina('agendamentos',this)">
+            📅 Agendamentos
+        </button>
+
+        <button onclick="abrirPagina('atendimentos',this)">
+            ✂️ Atendimentos
+        </button>
+
+        <button onclick="abrirPagina('caixa',this)">
+            💰 Caixa
+        </button>
+
+        <button onclick="abrirPagina('recebimentos',this)">
+            🧾 Recebimentos
+        </button>
+
+        <button onclick="abrirPagina('faturamento',this)">
+            📈 Faturamento
+        </button>
+
+        <button onclick="abrirPagina('relatorios',this)">
+            📊 Relatórios
+        </button>
+
+        <button onclick="abrirPagina('configuracoes',this)">
+            ⚙️ Configurações
+        </button>
+
+        <br>
+
+        <button onclick="sair()">
+            🚪 Sair
+        </button>
+
+    </aside>
+
+
+    <main class="area">
+
+        <div class="topo">
+
+            <h2 id="tituloTopo">
+                Dashboard
+            </h2>
+
+            <div id="horaSistema" class="relogio"></div>
+
+        </div>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="pagina ativa">
+
+            <h1 class="titulo">
+                Dashboard
+            </h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <small>Clientes</small>
+                    <strong id="totalClientes">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Agendamentos</small>
+                    <strong id="totalAgendamentos">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Funcionários</small>
+                    <strong id="totalFuncionarios">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Faturamento</small>
+                    <strong id="totalFaturamento">R$ 0,00</strong>
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Resumo financeiro
+                </h3>
+
+                <p>
+                    Entradas:
+                    <b id="dashEntrada">R$ 0,00</b>
+                </p>
+
+                <p>
+                    Saídas:
+                    <b id="dashSaida">R$ 0,00</b>
+                </p>
+
+                <p>
+                    Saldo:
+                    <b id="dashSaldo">R$ 0,00</b>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CLIENTES ================= -->
+
+        <section id="clientes" class="pagina">
+
+            <h1 class="titulo">
+                Clientes
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Cadastro de cliente
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Nome</label>
+
+                        <input id="clienteNome">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Telefone</label>
+
+                        <input id="clienteTelefone">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>E-mail</label>
+
+                        <input id="clienteEmail">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Data de nascimento</label>
+
+                        <input
+                            id="clienteNascimento"
+                            type="date"
+                        >
+
+                    </div>
+
+                    <div class="campo full">
+
+                        <label>Observações</label>
+
+                        <textarea id="clienteObs"></textarea>
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="salvarCliente()"
+                        >
+                            SALVAR CLIENTE
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Clientes cadastradas
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>NOME</th>
+                                <th>TELEFONE</th>
+                                <th>E-MAIL</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaClientes"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FUNCIONARIOS ================= -->
+
+        <section id="funcionarios" class="pagina">
+
+            <h1 class="titulo">
+                Funcionários
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Cadastro de funcionário
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Nome</label>
+
+                        <input id="funcionarioNome">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Telefone</label>
+
+                        <input id="funcionarioTelefone">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Função</label>
+
+                        <select id="funcionarioFuncao">
+
+                            <option>Manicure</option>
+                            <option>Pedicure</option>
+                            <option>Manicure e Pedicure</option>
+                            <option>Recepcionista</option>
+                            <option>Gerente</option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="salvarFuncionario()"
+                        >
+                            SALVAR FUNCIONÁRIO
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Equipe
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>NOME</th>
+                                <th>TELEFONE</th>
+                                <th>FUNÇÃO</th>
+                                <th>AÇÃO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaFuncionarios"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SERVICOS ================= -->
+
+        <section id="servicos" class="pagina">
+
+            <h1 class="titulo">
+                Serviços
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Cadastro de serviço
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Serviço</label>
+
+                        <input id="servicoNome">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Valor</label>
+
+                        <input
+                            id="servicoValor"
+                            type="number"
+                            step="0.01"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Duração</label>
+
+                        <input
+                            id="servicoDuracao"
+                            type="number"
+                            value="60"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="salvarServico()"
+                        >
+                            SALVAR SERVIÇO
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Serviços cadastrados
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>SERVIÇO</th>
+                                <th>VALOR</th>
+                                <th>DURAÇÃO</th>
+                                <th>AÇÃO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaServicos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AGENDAMENTOS ================= -->
+
+        <section id="agendamentos" class="pagina">
+
+            <h1 class="titulo">
+                Agendamentos
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Novo agendamento
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Cliente</label>
+
+                        <select id="agendaCliente"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Funcionário</label>
+
+                        <select id="agendaFuncionario"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Serviço</label>
+
+                        <select id="agendaServico"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Data</label>
+
+                        <input
+                            id="agendaData"
+                            type="date"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Horário</label>
+
+                        <input
+                            id="agendaHora"
+                            type="time"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="salvarAgendamento()"
+                        >
+                            SALVAR AGENDAMENTO
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Agenda
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>DATA</th>
+                                <th>HORA</th>
+                                <th>CLIENTE</th>
+                                <th>SERVIÇO</th>
+                                <th>PROFISSIONAL</th>
+                                <th>AÇÃO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaAgendamentos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATENDIMENTOS ================= -->
+
+        <section id="atendimentos" class="pagina">
+
+            <h1 class="titulo">
+                Atendimentos
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Registrar atendimento e recebimento
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Cliente</label>
+
+                        <select id="atendimentoCliente"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Serviço</label>
+
+                        <select id="atendimentoServico"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Profissional</label>
+
+                        <select id="atendimentoFuncionario"></select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Valor recebido</label>
+
+                        <input
+                            id="atendimentoValor"
+                            type="number"
+                            step="0.01"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Forma de pagamento</label>
+
+                        <select id="atendimentoPagamento">
+
+                            <option>Pix</option>
+                            <option>Dinheiro</option>
+                            <option>Débito</option>
+                            <option>Crédito</option>
+                            <option>Transferência</option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="registrarAtendimento()"
+                        >
+                            RECEBER E DAR BAIXA
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Histórico
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>DATA</th>
+                                <th>CLIENTE</th>
+                                <th>SERVIÇO</th>
+                                <th>VALOR</th>
+                                <th>PAGAMENTO</th>
+                                <th>RECIBO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaAtendimentos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CAIXA ================= -->
+
+        <section id="caixa" class="pagina">
+
+            <h1 class="titulo">
+                Controle de Caixa
+            </h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <small>Entradas</small>
+                    <strong id="caixaEntradas">R$ 0,00</strong>
+                </div>
+
+                <div class="card">
+                    <small>Saídas</small>
+                    <strong id="caixaSaidas">R$ 0,00</strong>
+                </div>
+
+                <div class="card">
+                    <small>Saldo</small>
+                    <strong id="caixaSaldo">R$ 0,00</strong>
+                </div>
+
+                <div class="card">
+                    <small>Movimentações</small>
+                    <strong id="caixaQuantidade">0</strong>
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Lançamento manual
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label>Tipo</label>
+
+                        <select id="caixaTipo">
+                            <option>Entrada</option>
+                            <option>Saída</option>
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Descrição</label>
+
+                        <input id="caixaDescricao">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Valor</label>
+
+                        <input
+                            id="caixaValor"
+                            type="number"
+                            step="0.01"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="botao principal"
+                            onclick="lancarCaixa()"
+                        >
+                            LANÇAR NO CAIXA
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="box">
+
+                <h3>
+                    Movimentações
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>DATA</th>
+                                <th>TIPO</th>
+                                <th>DESCRIÇÃO</th>
+                                <th>VALOR</th>
+                                <th>AÇÃO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaCaixa"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECEBIMENTOS ================= -->
+
+        <section id="recebimentos" class="pagina">
+
+            <h1 class="titulo">
+                Recebimentos
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Histórico de pagamentos
+                </h3>
+
+                <div class="tabela">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>DATA</th>
+                                <th>CLIENTE</th>
+                                <th>VALOR</th>
+                                <th>PAGAMENTO</th>
+                                <th>RECIBO</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="listaRecebimentos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FATURAMENTO ================= -->
+
+        <section id="faturamento" class="pagina">
+
+            <h1 class="titulo">
+                Faturamento
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Faturamento de janeiro a dezembro
+                </h3>
+
+                <div
+                    id="listaMeses"
+                    class="meses"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RELATORIOS ================= -->
+
+        <section id="relatorios" class="pagina">
+
+            <h1 class="titulo">
+                Relatórios
+            </h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <small>Clientes</small>
+                    <strong id="relClientes">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Serviços</small>
+                    <strong id="relServicos">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Atendimentos</small>
+                    <strong id="relAtendimentos">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>Faturamento</small>
+                    <strong id="relFaturamento">R$ 0,00</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONFIGURACOES ================= -->
+
+        <section id="configuracoes" class="pagina">
+
+            <h1 class="titulo">
+                Configurações
+            </h1>
+
+            <div class="box">
+
+                <h3>
+                    Sistema
+                </h3>
+
+                <p>
+                    <b>Nome:</b>
+                    Sistema de Salão para Manicure
+                </p>
+
+                <p>
+                    <b>Usuário:</b>
+                    Administrador
+                </p>
+
+                <p>
+                    <b>Status:</b>
+                    Sistema online
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="rodape">
+
+        Sistema de Salão para Manicure
+        &nbsp; | &nbsp;
+        <span id="rodapeData"></span>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+/* ==========================================================
+   DADOS
+========================================================== */
+
+let clientes =
+    JSON.parse(
+        localStorage.getItem("clientes_manicure") || "[]"
+    );
+
+let funcionarios =
+    JSON.parse(
+        localStorage.getItem("funcionarios_manicure") || "[]"
+    );
+
+let servicos =
+    JSON.parse(
+        localStorage.getItem("servicos_manicure") || "[]"
+    );
+
+let agendamentos =
+    JSON.parse(
+        localStorage.getItem("agendamentos_manicure") || "[]"
+    );
+
+let atendimentos =
+    JSON.parse(
+        localStorage.getItem("atendimentos_manicure") || "[]"
+    );
+
+let caixa =
+    JSON.parse(
+        localStorage.getItem("caixa_manicure") || "[]"
+    );
+
+let recebimentos =
+    JSON.parse(
+        localStorage.getItem("recebimentos_manicure") || "[]"
+    );
+
+
+function salvarDados(){
+
+    localStorage.setItem(
+        "clientes_manicure",
+        JSON.stringify(clientes)
+    );
+
+    localStorage.setItem(
+        "funcionarios_manicure",
+        JSON.stringify(funcionarios)
+    );
+
+    localStorage.setItem(
+        "servicos_manicure",
+        JSON.stringify(servicos)
+    );
+
+    localStorage.setItem(
+        "agendamentos_manicure",
+        JSON.stringify(agendamentos)
+    );
+
+    localStorage.setItem(
+        "atendimentos_manicure",
+        JSON.stringify(atendimentos)
+    );
+
+    localStorage.setItem(
+        "caixa_manicure",
+        JSON.stringify(caixa)
+    );
+
+    localStorage.setItem(
+        "recebimentos_manicure",
+        JSON.stringify(recebimentos)
+    );
+}
+
+
+function id(){
+
+    return Date.now() +
+        Math.floor(Math.random()*10000);
+
+}
+
+
+function dinheiro(valor){
+
+    return Number(valor || 0).toLocaleString(
+        "pt-BR",
+        {
+            style:"currency",
+            currency:"BRL"
+        }
+    );
+
+}
+
+
+function dataHora(){
+
+    return new Date().toLocaleString(
+        "pt-BR"
+    );
+
+}
+
+
+/* ==========================================================
+   LOGIN
+========================================================== */
+
+function entrar(){
+
+    const usuario =
+        document.getElementById("usuario").value.trim();
+
+    const senha =
+        document.getElementById("senha").value;
+
+    const erro =
+        document.getElementById("erroLogin");
+
+
+    if(
+        usuario === "admin" &&
+        senha === "123456"
+    ){
+
+        erro.style.display = "none";
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("sistema").style.display = "block";
+
+        document.getElementById("senha").value = "";
+
+        atualizarTudo();
+
+    }else{
+
+        erro.style.display = "block";
+
+        document.getElementById("senha").value = "";
+
+        document.getElementById("senha").focus();
+
+    }
+
+}
+
+
+document.getElementById("senha").addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            entrar();
+
+        }
+
+    }
+);
+
+
+/* ==========================================================
+   SAIR
+========================================================== */
+
+function sair(){
+
+    document.getElementById("sistema").style.display = "none";
+
+    document.getElementById("login").style.display = "flex";
+
+    document.getElementById("usuario").value = "";
+
+    document.getElementById("senha").value = "";
+
+}
+
+
+/* ==========================================================
+   NAVEGAÇÃO
+========================================================== */
+
+function abrirPagina(nome,botao){
+
+    document
+        .querySelectorAll(".pagina")
+        .forEach(
+            function(pagina){
+
+                pagina.classList.remove("ativa");
+
+            }
+        );
+
+
+    document
+        .getElementById(nome)
+        .classList.add("ativa");
+
+
+    document
+        .querySelectorAll(".menu button")
+        .forEach(
+            function(item){
+
+                item.classList.remove("ativo");
+
+            }
+        );
+
+
+    botao.classList.add("ativo");
+
+
+    const nomes = {
+
+        dashboard:"Dashboard",
+
+        clientes:"Clientes",
+
+        funcionarios:"Funcionários",
+
+        servicos:"Serviços",
+
+        agendamentos:"Agendamentos",
+
+        atendimentos:"Atendimentos",
+
+        caixa:"Controle de Caixa",
+
+        recebimentos:"Recebimentos",
+
+        faturamento:"Faturamento",
+
+        relatorios:"Relatórios",
+
+        configuracoes:"Configurações"
+
+    };
+
+
+    document.getElementById("tituloTopo").textContent =
+        nomes[nome] || "Sistema";
+
+}
+
+
+/* ==========================================================
+   CLIENTES
+========================================================== */
+
+function salvarCliente(){
+
+    const nome =
+        document.getElementById("clienteNome").value.trim();
+
+
+    if(!nome){
+
+        alert("Digite o nome da cliente.");
+
+        return;
+
+    }
+
+
+    clientes.push({
+
+        id:id(),
+
+        nome:nome,
+
+        telefone:
+            document.getElementById("clienteTelefone").value,
+
+        email:
+            document.getElementById("clienteEmail").value,
+
+        nascimento:
+            document.getElementById("clienteNascimento").value,
+
+        observacao:
+            document.getElementById("clienteObs").value
+
+    });
+
+
+    salvarDados();
+
+    document.getElementById("clienteNome").value = "";
+
+    document.getElementById("clienteTelefone").value = "";
+
+    document.getElementById("clienteEmail").value = "";
+
+    document.getElementById("clienteNascimento").value = "";
+
+    document.getElementById("clienteObs").value = "";
+
+    atualizarTudo();
+
+    alert("Cliente cadastrada com sucesso!");
+
+}
+
+
+function mostrarClientes(){
+
+    const tabela =
+        document.getElementById("listaClientes");
+
+    tabela.innerHTML = "";
+
+
+    if(clientes.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='4'>Nenhuma cliente cadastrada.</td></tr>";
+
+        return;
+
+    }
+
+
+    clientes.forEach(
+        function(cliente){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>${cliente.nome}</td>
+
+                    <td>${cliente.telefone || "-"}</td>
+
+                    <td>${cliente.email || "-"}</td>
+
+                    <td>
+                        <button
+                            class="botao perigo"
+                            onclick="excluirCliente(${cliente.id})"
+                        >
+                            EXCLUIR
+                        </button>
+                    </td>
+
+                </tr>
+            `;
+
+        }
+    );
+
+}
+
+
+function excluirCliente(idCliente){
+
+    if(!confirm("Excluir esta cliente?")){
+
+        return;
+
+    }
+
+
+    clientes =
+        clientes.filter(
+            function(item){
+
+                return item.id !== idCliente;
+
+            }
+        );
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+}
+
+
+/* ==========================================================
+   FUNCIONARIOS
+========================================================== */
+
+function salvarFuncionario(){
+
+    const nome =
+        document.getElementById("funcionarioNome").value.trim();
+
+
+    if(!nome){
+
+        alert("Digite o nome do funcionário.");
+
+        return;
+
+    }
+
+
+    funcionarios.push({
+
+        id:id(),
+
+        nome:nome,
+
+        telefone:
+            document.getElementById("funcionarioTelefone").value,
+
+        funcao:
+            document.getElementById("funcionarioFuncao").value
+
+    });
+
+
+    salvarDados();
+
+    document.getElementById("funcionarioNome").value = "";
+
+    document.getElementById("funcionarioTelefone").value = "";
+
+    atualizarTudo();
+
+    alert("Funcionário cadastrado!");
+
+}
+
+
+function mostrarFuncionarios(){
+
+    const tabela =
+        document.getElementById("listaFuncionarios");
+
+    tabela.innerHTML = "";
+
+
+    if(funcionarios.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='4'>Nenhum funcionário cadastrado.</td></tr>";
+
+        return;
+
+    }
+
+
+    funcionarios.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>${item.nome}</td>
+
+                    <td>${item.telefone || "-"}</td>
+
+                    <td>${item.funcao}</td>
+
+                    <td>
+
+                        <button
+                            class="botao perigo"
+                            onclick="excluirFuncionario(${item.id})"
+                        >
+                            EXCLUIR
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+function excluirFuncionario(idFuncionario){
+
+    if(!confirm("Excluir este funcionário?")){
+
+        return;
+
+    }
+
+
+    funcionarios =
+        funcionarios.filter(
+            function(item){
+
+                return item.id !== idFuncionario;
+
+            }
+        );
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+}
+
+
+/* ==========================================================
+   SERVICOS
+========================================================== */
+
+function salvarServico(){
+
+    const nome =
+        document.getElementById("servicoNome").value.trim();
+
+    const valor =
+        Number(
+            document.getElementById("servicoValor").value
+        );
+
+
+    if(!nome){
+
+        alert("Digite o nome do serviço.");
+
+        return;
+
+    }
+
+
+    servicos.push({
+
+        id:id(),
+
+        nome:nome,
+
+        valor:valor,
+
+        duracao:
+            document.getElementById("servicoDuracao").value
+
+    });
+
+
+    salvarDados();
+
+    document.getElementById("servicoNome").value = "";
+
+    document.getElementById("servicoValor").value = "";
+
+    atualizarTudo();
+
+    alert("Serviço cadastrado!");
+
+}
+
+
+function mostrarServicos(){
+
+    const tabela =
+        document.getElementById("listaServicos");
+
+    tabela.innerHTML = "";
+
+
+    if(servicos.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='4'>Nenhum serviço cadastrado.</td></tr>";
+
+        return;
+
+    }
+
+
+    servicos.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>${item.nome}</td>
+
+                    <td>${dinheiro(item.valor)}</td>
+
+                    <td>${item.duracao} minutos</td>
+
+                    <td>
+
+                        <button
+                            class="botao perigo"
+                            onclick="excluirServico(${item.id})"
+                        >
+                            EXCLUIR
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+function excluirServico(idServico){
+
+    if(!confirm("Excluir este serviço?")){
+
+        return;
+
+    }
+
+
+    servicos =
+        servicos.filter(
+            function(item){
+
+                return item.id !== idServico;
+
+            }
+        );
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+}
+
+
+/* ==========================================================
+   AUXILIARES
+========================================================== */
+
+function clienteNome(idCliente){
+
+    const item =
+        clientes.find(
+            function(cliente){
+
+                return cliente.id == idCliente;
+
+            }
+        );
+
+    return item ? item.nome : "-";
+
+}
+
+
+function funcionarioNome(idFuncionario){
+
+    const item =
+        funcionarios.find(
+            function(funcionario){
+
+                return funcionario.id == idFuncionario;
+
+            }
+        );
+
+    return item ? item.nome : "-";
+
+}
+
+
+function servicoNome(idServico){
+
+    const item =
+        servicos.find(
+            function(servico){
+
+                return servico.id == idServico;
+
+            }
+        );
+
+    return item ? item.nome : "-";
+
+}
+
+
+/* ==========================================================
+   SELECTS
+========================================================== */
+
+function preencherSelect(idSelect,lista){
+
+    const select =
+        document.getElementById(idSelect);
+
+    if(!select){
+
+        return;
+
+    }
+
+
+    select.innerHTML =
+        "<option value=''>Selecione</option>";
+
+
+    lista.forEach(
+        function(item){
+
+            select.innerHTML +=
+                `<option value="${item.id}">${item.nome}</option>`;
+
+        }
+    );
+
+}
+
+
+function atualizarSelects(){
+
+    preencherSelect(
+        "agendaCliente",
+        clientes
+    );
+
+    preencherSelect(
+        "agendaFuncionario",
+        funcionarios
+    );
+
+    preencherSelect(
+        "agendaServico",
+        servicos
+    );
+
+    preencherSelect(
+        "atendimentoCliente",
+        clientes
+    );
+
+    preencherSelect(
+        "atendimentoFuncionario",
+        funcionarios
+    );
+
+    preencherSelect(
+        "atendimentoServico",
+        servicos
+    );
+
+}
+
+
+/* ==========================================================
+   AGENDAMENTOS
+========================================================== */
+
+function salvarAgendamento(){
+
+    const cliente =
+        document.getElementById("agendaCliente").value;
+
+    const funcionario =
+        document.getElementById("agendaFuncionario").value;
+
+    const servico =
+        document.getElementById("agendaServico").value;
+
+    const data =
+        document.getElementById("agendaData").value;
+
+    const hora =
+        document.getElementById("agendaHora").value;
+
+
+    if(
+        !cliente ||
+        !funcionario ||
+        !servico ||
+        !data ||
+        !hora
+    ){
+
+        alert("Preencha todos os campos.");
+
+        return;
+
+    }
+
+
+    agendamentos.push({
+
+        id:id(),
+
+        cliente:Number(cliente),
+
+        funcionario:Number(funcionario),
+
+        servico:Number(servico),
+
+        data:data,
+
+        hora:hora
+
+    });
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+    alert("Agendamento salvo!");
+
+}
+
+
+function mostrarAgendamentos(){
+
+    const tabela =
+        document.getElementById("listaAgendamentos");
+
+    tabela.innerHTML = "";
+
+
+    if(agendamentos.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='6'>Nenhum agendamento.</td></tr>";
+
+        return;
+
+    }
+
+
+    agendamentos.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>${item.data}</td>
+
+                    <td>${item.hora}</td>
+
+                    <td>${clienteNome(item.cliente)}</td>
+
+                    <td>${servicoNome(item.servico)}</td>
+
+                    <td>${funcionarioNome(item.funcionario)}</td>
+
+                    <td>
+
+                        <button
+                            class="botao perigo"
+                            onclick="excluirAgendamento(${item.id})"
+                        >
+                            EXCLUIR
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+function excluirAgendamento(idAgendamento){
+
+    if(!confirm("Excluir este agendamento?")){
+
+        return;
+
+    }
+
+
+    agendamentos =
+        agendamentos.filter(
+            function(item){
+
+                return item.id !== idAgendamento;
+
+            }
+        );
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+}
+
+
+/* ==========================================================
+   ATENDIMENTO / RECEBIMENTO
+========================================================== */
+
+function registrarAtendimento(){
+
+    const cliente =
+        document.getElementById("atendimentoCliente").value;
+
+    const servico =
+        document.getElementById("atendimentoServico").value;
+
+    const funcionario =
+        document.getElementById("atendimentoFuncionario").value;
+
+    const valor =
+        Number(
+            document.getElementById("atendimentoValor").value
+        );
+
+    const pagamento =
+        document.getElementById("atendimentoPagamento").value;
+
+
+    if(
+        !cliente ||
+        !servico ||
+        !funcionario ||
+        !valor
+    ){
+
+        alert("Preencha os dados do atendimento.");
+
+        return;
+
+    }
+
+
+    const atendimento = {
+
+        id:id(),
+
+        data:new Date().toISOString(),
+
+        cliente:Number(cliente),
+
+        servico:Number(servico),
+
+        funcionario:Number(funcionario),
+
+        valor:valor,
+
+        pagamento:pagamento
+
+    };
+
+
+    atendimentos.push(atendimento);
+
+
+    caixa.push({
+
+        id:id(),
+
+        data:new Date().toISOString(),
+
+        tipo:"Entrada",
+
+        descricao:
+            "Atendimento - " +
+            clienteNome(Number(cliente)),
+
+        valor:valor
+
+    });
+
+
+    recebimentos.push({
+
+        id:id(),
+
+        data:new Date().toISOString(),
+
+        cliente:Number(cliente),
+
+        valor:valor,
+
+        pagamento:pagamento,
+
+        atendimento:atendimento.id
+
+    });
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+
+    document.getElementById("atendimentoValor").value = "";
+
+
+    alert(
+        "Pagamento recebido!\n\nBaixa realizada e recebimento registrado."
+    );
+
+}
+
+
+function mostrarAtendimentos(){
+
+    const tabela =
+        document.getElementById("listaAtendimentos");
+
+    tabela.innerHTML = "";
+
+
+    if(atendimentos.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='6'>Nenhum atendimento registrado.</td></tr>";
+
+        return;
+
+    }
+
+
+    atendimentos.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${new Date(item.data).toLocaleDateString("pt-BR")}
+                    </td>
+
+                    <td>
+                        ${clienteNome(item.cliente)}
+                    </td>
+
+                    <td>
+                        ${servicoNome(item.servico)}
+                    </td>
+
+                    <td>
+                        ${dinheiro(item.valor)}
+                    </td>
+
+                    <td>
+                        ${item.pagamento}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="botao principal"
+                            onclick="emitirRecibo(${item.id})"
+                        >
+                            RECIBO
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+/* ==========================================================
+   RECIBO
+========================================================== */
+
+function emitirRecibo(idAtendimento){
+
+    const atendimento =
+        atendimentos.find(
+            function(item){
+
+                return item.id === idAtendimento;
+
+            }
+        );
+
+
+    if(!atendimento){
+
+        alert("Atendimento não encontrado.");
+
+        return;
+
+    }
+
+
+    const janela =
+        window.open(
+            "",
+            "_blank",
+            "width=650,height=750"
+        );
+
+
+    if(!janela){
+
+        alert(
+            "O navegador bloqueou a janela do recibo."
+        );
+
+        return;
+
+    }
+
+
+    janela.document.write(`
+
+        <!DOCTYPE html>
+
+        <html lang="pt-BR">
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>Recibo</title>
+
+            <style>
+
+                body{
+                    font-family:Arial;
+                    padding:30px;
+                    background:#f5f5f5;
+                }
+
+                .recibo{
+                    max-width:550px;
+                    margin:auto;
+                    background:white;
+                    padding:35px;
+                    border-radius:10px;
+                }
+
+                h1{
+                    color:#a93669;
+                    text-align:center;
+                }
+
+                h2{
+                    text-align:center;
+                    margin-bottom:30px;
+                }
+
+                .linha{
+                    padding:12px 0;
+                    border-bottom:1px solid #ddd;
+                }
+
+                .valor{
+                    margin-top:25px;
+                    font-size:25px;
+                    font-weight:bold;
+                    color:#a93669;
+                }
+
+                button{
+                    margin-top:25px;
+                    padding:12px 20px;
+                    border:0;
+                    background:#a93669;
+                    color:white;
+                    font-weight:bold;
+                    cursor:pointer;
+                }
+
+                @media print{
+                    button{
+                        display:none;
+                    }
+
+                    body{
+                        background:white;
+                    }
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <div class="recibo">
+
+                <h1>💅 Sistema de Salão</h1>
+
+                <h2>RECIBO DE PAGAMENTO</h2>
+
+                <div class="linha">
+                    <b>Cliente:</b>
+                    ${clienteNome(atendimento.cliente)}
+                </div>
+
+                <div class="linha">
+                    <b>Serviço:</b>
+                    ${servicoNome(atendimento.servico)}
+                </div>
+
+                <div class="linha">
+                    <b>Profissional:</b>
+                    ${funcionarioNome(atendimento.funcionario)}
+                </div>
+
+                <div class="linha">
+                    <b>Pagamento:</b>
+                    ${atendimento.pagamento}
+                </div>
+
+                <div class="linha">
+                    <b>Data:</b>
+                    ${new Date(atendimento.data).toLocaleString("pt-BR")}
+                </div>
+
+                <div class="valor">
+                    Valor recebido:
+                    ${dinheiro(atendimento.valor)}
+                </div>
+
+                <button onclick="window.print()">
+                    IMPRIMIR / SALVAR PDF
+                </button>
+
+            </div>
+
+        </body>
+
+        </html>
+
+    `);
+
+    janela.document.close();
+
+}
+
+
+/* ==========================================================
+   CAIXA
+========================================================== */
+
+function lancarCaixa(){
+
+    const tipo =
+        document.getElementById("caixaTipo").value;
+
+    const descricao =
+        document.getElementById("caixaDescricao").value.trim();
+
+    const valor =
+        Number(
+            document.getElementById("caixaValor").value
+        );
+
+
+    if(
+        !descricao ||
+        !valor
+    ){
+
+        alert("Informe descrição e valor.");
+
+        return;
+
+    }
+
+
+    caixa.push({
+
+        id:id(),
+
+        data:new Date().toISOString(),
+
+        tipo:tipo,
+
+        descricao:descricao,
+
+        valor:valor
+
+    });
+
+
+    salvarDados();
+
+    document.getElementById("caixaDescricao").value = "";
+
+    document.getElementById("caixaValor").value = "";
+
+    atualizarTudo();
+
+    alert("Lançamento realizado!");
+
+}
+
+
+function mostrarCaixa(){
+
+    const tabela =
+        document.getElementById("listaCaixa");
+
+    tabela.innerHTML = "";
+
+
+    if(caixa.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='5'>Nenhuma movimentação.</td></tr>";
+
+        return;
+
+    }
+
+
+    caixa.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${new Date(item.data).toLocaleDateString("pt-BR")}
+                    </td>
+
+                    <td>
+                        ${item.tipo}
+                    </td>
+
+                    <td>
+                        ${item.descricao}
+                    </td>
+
+                    <td>
+                        ${dinheiro(item.valor)}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="botao perigo"
+                            onclick="excluirCaixa(${item.id})"
+                        >
+                            EXCLUIR
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+function excluirCaixa(idCaixa){
+
+    if(!confirm("Excluir esta movimentação?")){
+
+        return;
+
+    }
+
+
+    caixa =
+        caixa.filter(
+            function(item){
+
+                return item.id !== idCaixa;
+
+            }
+        );
+
+
+    salvarDados();
+
+    atualizarTudo();
+
+}
+
+
+/* ==========================================================
+   RECEBIMENTOS
+========================================================== */
+
+function mostrarRecebimentos(){
+
+    const tabela =
+        document.getElementById("listaRecebimentos");
+
+    tabela.innerHTML = "";
+
+
+    if(recebimentos.length === 0){
+
+        tabela.innerHTML =
+            "<tr><td colspan='5'>Nenhum recebimento registrado.</td></tr>";
+
+        return;
+
+    }
+
+
+    recebimentos.forEach(
+        function(item){
+
+            tabela.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${new Date(item.data).toLocaleDateString("pt-BR")}
+                    </td>
+
+                    <td>
+                        ${clienteNome(item.cliente)}
+                    </td>
+
+                    <td>
+                        ${dinheiro(item.valor)}
+                    </td>
+
+                    <td>
+                        ${item.pagamento}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="botao principal"
+                            onclick="emitirRecibo(${item.atendimento})"
+                        >
+                            RECIBO
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+    );
+
+}
+
+
+/* ==========================================================
+   FATURAMENTO
+========================================================== */
+
+function mostrarFaturamento(){
+
+    const meses = [
+
+        "Janeiro",
+        "Fevereiro",
+        "Março",
+        "Abril",
+        "Maio",
+        "Junho",
+        "Julho",
+        "Agosto",
+        "Setembro",
+        "Outubro",
+        "Novembro",
+        "Dezembro"
+
+    ];
+
+
+    const valores =
+        Array(12).fill(0);
+
+
+    atendimentos.forEach(
+        function(item){
+
+            const data =
+                new Date(item.data);
+
+            valores[data.getMonth()] +=
+                Number(item.valor || 0);
+
+        }
+    );
+
+
+    const container =
+        document.getElementById("listaMeses");
+
+    container.innerHTML = "";
+
+
+    meses.forEach(
+        function(nome,index){
+
+            container.innerHTML += `
+
+                <div class="mes">
+
+                    <b>${nome}</b>
+
+                    <strong>
+                        ${dinheiro(valores[index])}
+                    </strong>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+/* ==========================================================
+   DASHBOARD E RELATORIOS
+========================================================== */
+
+function atualizarFinanceiro(){
+
+    let entradas = 0;
+
+    let saidas = 0;
+
+
+    caixa.forEach(
+        function(item){
+
+            if(item.tipo === "Entrada"){
+
+                entradas += Number(item.valor);
+
+            }else{
+
+                saidas += Number(item.valor);
+
+            }
+
+        }
+    );
+
+
+    document.getElementById("dashEntrada").textContent =
+        dinheiro(entradas);
+
+    document.getElementById("dashSaida").textContent =
+        dinheiro(saidas);
+
+    document.getElementById("dashSaldo").textContent =
+        dinheiro(entradas-saidas);
+
+
+    document.getElementById("caixaEntradas").textContent =
+        dinheiro(entradas);
+
+    document.getElementById("caixaSaidas").textContent =
+        dinheiro(saidas);
+
+    document.getElementById("caixaSaldo").textContent =
+        dinheiro(entradas-saidas);
+
+    document.getElementById("caixaQuantidade").textContent =
+        caixa.length;
+
+
+    document.getElementById("totalFaturamento").textContent =
+        dinheiro(entradas);
+
+
+    document.getElementById("relFaturamento").textContent =
+        dinheiro(entradas);
+
+}
+
+
+function atualizarNumeros(){
+
+    document.getElementById("totalClientes").textContent =
+        clientes.length;
+
+    document.getElementById("totalAgendamentos").textContent =
+        agendamentos.length;
+
+    document.getElementById("totalFuncionarios").textContent =
+        funcionarios.length;
+
+
+    document.getElementById("relClientes").textContent =
+        clientes.length;
+
+    document.getElementById("relServicos").textContent =
+        servicos.length;
+
+    document.getElementById("relAtendimentos").textContent =
+        atendimentos.length;
+
+}
+
+
+/* ==========================================================
+   DATA E HORA
+========================================================== */
+
+function atualizarRelogio(){
+
+    const texto =
+        new Date().toLocaleString(
+            "pt-BR",
+            {
+                day:"2-digit",
+                month:"2-digit",
+                year:"numeric",
+                hour:"2-digit",
+                minute:"2-digit",
+                second:"2-digit"
+            }
+        );
+
+
+    document.getElementById("horaSistema").textContent =
+        texto;
+
+    document.getElementById("rodapeData").textContent =
+        texto;
+
+}
+
+
+setInterval(
+    atualizarRelogio,
+    1000
+);
+
+atualizarRelogio();
+
+
+/* ==========================================================
+   ATUALIZAÇÃO GERAL
+========================================================== */
+
+function atualizarTudo(){
+
+    mostrarClientes();
+
+    mostrarFuncionarios();
+
+    mostrarServicos();
+
+    mostrarAgendamentos();
+
+    mostrarAtendimentos();
+
+    mostrarCaixa();
+
+    mostrarRecebimentos();
+
+    mostrarFaturamento();
+
+    atualizarNumeros();
+
+    atualizarFinanceiro();
+
+    atualizarSelects();
+
+}
+
+
+atualizarTudo();
+
+</script>
+
+</body>
+</html>
